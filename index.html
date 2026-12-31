@@ -122,7 +122,7 @@ figcaption b{font-size:20px;line-height:1.2;letter-spacing:-.015em}
 .card{border-radius:var(--r);padding:20px}
 .cream .card,.orange .card{background:var(--card)}
 .dark .card{background:var(--dark2)}
-.drugie{margin-top:52px}
+.drugie{margin-top:0}
 .drugie h3{font-size:26px;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
 .drugie__grid{display:grid;gap:14px;margin-top:20px}
 .drugie .card{display:grid;gap:18px;align-content:space-between}
@@ -130,6 +130,33 @@ figcaption b{font-size:20px;line-height:1.2;letter-spacing:-.015em}
 .drugie .soft{margin-top:8px;font-size:17px;line-height:1.38}
 .para{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .para .clip,.para .petlya{border-radius:18px;aspect-ratio:9/16}
+
+/* выбери своё дело */
+.chipy{display:flex;gap:8px;margin:22px calc(var(--gut)*-1) 0;padding:0 var(--gut) 4px;overflow-x:auto;scrollbar-width:none}
+.chipy::-webkit-scrollbar{display:none}
+.chipy button{flex:none;min-height:46px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--ink);font-size:17px;font-weight:650;white-space:nowrap;transition:background-color .18s,color .18s}
+.chipy button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+.delo{display:grid;gap:22px;margin-top:22px}
+.delo[hidden]{display:none}
+.delo .clip{width:min(74%,300px);margin-inline:auto}
+.delo h3{font-size:26px;text-wrap:balance}
+.kak3{margin:16px 0 0}
+.kak3 div{padding:12px 0;border-top:1.5px solid var(--line-o)}
+.kak3 dt{font-size:15px}
+.kak3 dd{margin:2px 0 0;font-size:18px;font-weight:650;line-height:1.28}
+.pamyatka{margin:0 0 18px;border-top:1.5px solid var(--line-o)}
+.pamyatka summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 0;font-size:18px;font-weight:650;line-height:1.28;cursor:pointer;list-style:none}
+.pamyatka summary::-webkit-details-marker{display:none}
+.pamyatka summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--ink),var(--ink)) center/16px 2.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2.5px 16px no-repeat;transition:transform .25s var(--ease)}
+.pamyatka[open] summary::after{transform:rotate(45deg)}
+.pamyatka ol{list-style:none;counter-reset:p;display:grid;gap:10px;margin:2px 0 6px;padding:18px 18px 18px;border-radius:14px;background:var(--card);color:var(--ink)}
+.pamyatka li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;font-size:16px;line-height:1.36}
+.pamyatka li::before{content:counter(p);font-weight:800}
+.rynok{margin-top:8px}
+.rynok .big{font-size:44px}
+.rynok p+p{margin-top:8px;line-height:1.36}
+.delo--svoe .btn{margin-top:22px}
+.snoska{margin-top:20px;font-size:15px;line-height:1.4;text-wrap:pretty}
 
 /* ещё ролики блога и фильм */
 #eshe figcaption b{font-size:24px;font-weight:800;letter-spacing:-.025em;color:var(--orange)}
@@ -290,11 +317,11 @@ dialog::backdrop{background:rgba(13,10,9,.88)}
   .huge{font-size:112px}
   .podzag{font-size:32px;margin:56px 0 22px}
   .hero{padding:52px 0 80px}
-  .hero__grid{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
+  .hero__grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5vw,64px);align-items:center}
   .eyebrow{font-size:19px;margin-bottom:22px}
   .hero__btns .btn{white-space:nowrap}
-  .hero__btns{display:flex;align-items:center;gap:26px;margin-top:34px}
-  .chat{margin-top:0;width:430px;justify-self:end}
+  .hero__btns{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:34px}
+  .chat{margin-top:0;width:min(430px,100%);justify-self:end}
   .msg{font-size:20px}
   .msg--zavod{width:300px}
   .facts{grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px}
@@ -317,7 +344,17 @@ dialog::backdrop{background:rgba(13,10,9,.88)}
   .rows li{grid-template-columns:118px 152px 1fr;padding:16px 0}
   .rows b{font-size:30px}
   .rows em{grid-column:3}
-  .drugie{margin-top:88px}
+  .drugie{margin-top:0}
+  .chipy{flex-wrap:wrap;gap:8px;margin:34px 0 0;padding:0;overflow:visible}
+  .chipy button{min-height:52px;padding:12px 15px;font-size:17px}
+  .delo{grid-template-columns:340px 1fr;gap:64px;align-items:center;margin-top:38px}
+  .delo .clip{width:100%}
+  .delo h3{font-size:40px;letter-spacing:-.028em;line-height:1.08}
+  .kak3{margin-top:24px}.kak3 div{display:grid;grid-template-columns:190px 1fr;align-items:baseline;padding:16px 0}
+  .kak3 dt{font-size:17px}.kak3 dd{margin:0;font-size:22px}
+  .rynok{margin-top:14px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .rynok .big{font-size:60px;white-space:nowrap}.rynok p+p{margin:0}
+  .delo--svoe{grid-template-columns:1fr;min-height:340px}
   .drugie h3{font-size:38px}
   .drugie__grid{grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
   .drugie .card{padding:28px;gap:26px}
@@ -381,6 +418,7 @@ dialog::backdrop{background:rgba(13,10,9,.88)}
   .bar{display:none}
   .bar[hidden]{display:none}
 }
+@media (min-width:1200px){.hero__grid{grid-template-columns:1.12fr .88fr}.hero__btns{flex-wrap:nowrap}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -429,6 +467,80 @@ dialog::backdrop{background:rgba(13,10,9,.88)}
     <figure><button class="clip" data-v="bashnya" aria-label="Включить мультик про Эйфелеву башню"><img loading="lazy" src="img/v-bashnya.webp" width="540" height="960" alt="Мультик: нарисованная Эйфелева башня"><video muted playsinline loop preload="none"></video><i class="snd"></i></button><figcaption><b>Мультик</b><span>без лица и съёмок</span></figcaption></figure>
     <figure><button class="clip" data-v="wifi" aria-label="Включить ролик «Claude ускорил мой Wi-Fi»"><img loading="lazy" src="img/v-wifi-avatar.webp" width="540" height="960" alt="Цифровой двойник Богдана за микрофоном, над ним скорость интернета до и после"><video muted playsinline loop preload="none"></video><i class="snd"></i></button><figcaption><b>Цифровой двойник</b><span>лицо есть, съёмок нет</span></figcaption></figure>
     <figure><button class="clip" data-v="vladik" aria-label="Включить ролик со своей съёмкой"><img loading="lazy" src="img/v-vladik.webp" width="540" height="960" alt="Парень снял себя на телефон, за его спиной большой оранжевый знак"><video muted playsinline loop preload="none"></video><i class="snd"></i></button><figcaption><b>Своя съёмка</b><span>снял на телефон, завод смонтировал</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 3. Выбери своё дело -->
+<section class="sec orange" id="vyberi">
+  <div class="wrap">
+    <h2>Выбери своё дело</h2>
+    <p class="lead">Завод не гадает. Он берёт формат, который уже набрал просмотры, и делает по нему твой ролик.</p>
+    <div class="chipy" role="tablist" aria-label="Чем занимаешься"><button role="tab" id="d-yurist" aria-controls="p-yurist" aria-selected="true" data-d="yurist">Юрист</button><button role="tab" id="d-stomatolog" aria-controls="p-stomatolog" aria-selected="false" data-d="stomatolog">Врач</button><button role="tab" id="d-tovar" aria-controls="p-tovar" aria-selected="false" data-d="tovar">Свой товар</button><button role="tab" id="d-psiholog" aria-controls="p-psiholog" aria-selected="false" data-d="psiholog">Психолог</button><button role="tab" id="d-rieltor" aria-controls="p-rieltor" aria-selected="false" data-d="rieltor">Риелтор</button><button role="tab" id="d-kosmetolog" aria-controls="p-kosmetolog" aria-selected="false" data-d="kosmetolog">Косметолог</button><button role="tab" id="d-anglijskij" aria-controls="p-anglijskij" aria-selected="false" data-d="anglijskij">Репетитор</button><button role="tab" id="d-svoe" aria-controls="p-svoe" aria-selected="false" data-d="svoe">Другое дело</button></div>
+    <article class="delo" role="tabpanel" id="p-yurist" aria-labelledby="d-yurist">
+      <button class="clip" data-v="yurist" aria-label="Включить ролик «Найди в договоре слово «износ»»"><img src="img/v-yurist.webp" width="540" height="960" alt="Договор найма, пачка денег с надписью «залог» и слово «износ»"><video muted playsinline loop preload="none"></video><i class="snd"></i></button>
+      <div class="delo__txt">
+        <h3>Найди в договоре слово «износ»</h3>
+        <dl class="kak3"><div><dt>Даёшь заводу</dt><dd>Тему одной строкой</dd></div><div><dt>Получаешь</dt><dd>Ролик без лица и без съёмок</dd></div><div><dt>Человек идёт за</dt><dd>«7 строк договора аренды» в твоём Telegram</dd></div></dl>
+        <details class="pamyatka"><summary>Открыть «7 строк договора аренды»</summary><ol><li>Обычный износ ущербом не считается. Из залога удерживают только долг по оплате и ущерб, подтверждённый чеками.</li><li>Залог возвращается в день выезда, после осмотра квартиры и передачи ключей.</li><li>Состояние квартиры, мебели и техники подтверждают фотографии, сделанные в день заезда.</li><li>Досрочный выезд с письменным предупреждением не является основанием удержать залог.</li><li>Плата за квартиру не меняется до конца срока договора.</li><li>Технику и сантехнику, которые сломались от старости, чинит наймодатель за свой счёт.</li><li>Споры по этому договору рассматривает суд по адресу квартиры.</li></ol></details>
+        <div class="card rynok"><p class="big">831 тыс.</p><p>просмотров у чужого ролика в таком же формате: «в твоём договоре нет одного пункта»</p></div>
+      </div>
+    </article>
+    <article class="delo" role="tabpanel" id="p-stomatolog" aria-labelledby="d-stomatolog" hidden>
+      <button class="clip" data-v="stomatolog" aria-label="Включить ролик «Имплант через месяц держится слабее»"><img loading="lazy" src="img/v-stomatolog.webp" width="540" height="960" alt="Зуб в разрезе: имплант и новая кость вокруг него"><video muted playsinline loop preload="none"></video><i class="snd"></i></button>
+      <div class="delo__txt">
+        <h3>Имплант через месяц держится слабее</h3>
+        <dl class="kak3"><div><dt>Даёшь заводу</dt><dd>Вопрос, который задают пациенты</dd></div><div><dt>Получаешь</dt><dd>Разрез, который не снять на камеру</dd></div><div><dt>Человек идёт за</dt><dd>«7 вопросов врачу до импланта» в твоём Telegram</dd></div></dl>
+        <details class="pamyatka"><summary>Открыть «7 вопросов врачу»</summary><ol><li>Хватает ли у меня кости?</li><li>Сколько ждать постоянный зуб именно мне?</li><li>С чем я буду ходить всё это время?</li><li>Что может помешать именно мне?</li><li>Какой имплант вы ставите?</li><li>Что вы сделаете, если он не приживётся?</li><li>Сколько стоит всё целиком?</li></ol></details>
+        <div class="card rynok"><p class="big">1,5 млн</p><p>просмотров у чужого ролика в таком же формате: что происходит внутри по дням</p></div>
+      </div>
+    </article>
+    <article class="delo" role="tabpanel" id="p-tovar" aria-labelledby="d-tovar" hidden>
+      <button class="clip" data-v="tovar" aria-label="Включить ролик «Почему так дорого?»"><img loading="lazy" src="img/v-tovar.webp" width="540" height="960" alt="Кожаный картхолдер в руке, ценник 4 000 ₽ и вопрос «Почему так дорого?»"><video muted playsinline loop preload="none"></video><i class="snd"></i></button>
+      <div class="delo__txt">
+        <h3>Почему так дорого?</h3>
+        <dl class="kak3"><div><dt>Даёшь заводу</dt><dd>7 обычных фото вещи</dd></div><div><dt>Получаешь</dt><dd>Ролик, где цена разобрана по частям</dd></div><div><dt>Человек идёт за</dt><dd>Каталог с ценами в твоём Telegram</dd></div></dl>
+        <div class="card rynok"><p class="big">233 тыс.</p><p>просмотров у чужого ролика «почему так дорого». У автора всего тысяча подписчиков</p></div>
+        <p class="snoska">Фото вещи из бесплатного фотобанка, цена условная.</p>
+      </div>
+    </article>
+    <article class="delo" role="tabpanel" id="p-psiholog" aria-labelledby="d-psiholog" hidden>
+      <button class="clip" data-v="psiholog" aria-label="Включить ролик «Накричала из-за кружки»"><img loading="lazy" src="img/v-psiholog.webp" width="540" height="960" alt="Кружка на столе и слова «ты накричала»"><video muted playsinline loop preload="none"></video><i class="snd"></i></button>
+      <div class="delo__txt">
+        <h3>Накричала из-за кружки</h3>
+        <dl class="kak3"><div><dt>Даёшь заводу</dt><dd>Одну мысль с консультации</dd></div><div><dt>Получаешь</dt><dd>История, в которой узнают себя</dd></div><div><dt>Человек идёт за</dt><dd>«10 вопросов себе на вечер» в твоём Telegram</dd></div></dl>
+        <div class="card rynok"><p class="big">437 тыс.</p><p>просмотров у чужого ролика в таком же формате: ситуации подряд. У автора 9 тысяч подписчиков</p></div>
+      </div>
+    </article>
+    <article class="delo" role="tabpanel" id="p-rieltor" aria-labelledby="d-rieltor" hidden>
+      <button class="clip" data-v="rieltor" aria-label="Включить ролик «Три вопроса продавцу»"><img loading="lazy" src="img/v-rieltor.webp" width="540" height="960" alt="Открытая дверь квартиры и слова «Пришёл смотреть квартиру?»"><video muted playsinline loop preload="none"></video><i class="snd"></i></button>
+      <div class="delo__txt">
+        <h3>Три вопроса продавцу</h3>
+        <dl class="kak3"><div><dt>Даёшь заводу</dt><dd>Совет, который даёшь каждому покупателю</dd></div><div><dt>Получаешь</dt><dd>Ролик по квартире без выезда и съёмок</dd></div><div><dt>Человек идёт за</dt><dd>«Что спросить у продавца» в твоём Telegram</dd></div></dl>
+        <div class="card rynok"><p class="big">1,5 млн</p><p>просмотров у чужого ролика про те же три вопроса</p></div>
+      </div>
+    </article>
+    <article class="delo" role="tabpanel" id="p-kosmetolog" aria-labelledby="d-kosmetolog" hidden>
+      <button class="clip" data-v="kosmetolog" aria-label="Включить ролик «Уход не в том порядке»"><img loading="lazy" src="img/v-kosmetolog.webp" width="540" height="960" alt="Полка с баночками и слова «не в том порядке»"><video muted playsinline loop preload="none"></video><i class="snd"></i></button>
+      <div class="delo__txt">
+        <h3>Уход не в том порядке</h3>
+        <dl class="kak3"><div><dt>Даёшь заводу</dt><dd>Ошибку, которую видишь у клиенток</dd></div><div><dt>Получаешь</dt><dd>Ролик-шпаргалка, его сохраняют</dd></div><div><dt>Человек идёт за</dt><dd>Запись на консультацию в твоём Telegram</dd></div></dl>
+        <div class="card rynok"><p class="big">4,4 млн</p><p>просмотров у чужого ролика на ту же тему: в каком порядке наносить уход</p></div>
+      </div>
+    </article>
+    <article class="delo" role="tabpanel" id="p-anglijskij" aria-labelledby="d-anglijskij" hidden>
+      <button class="clip" data-v="anglijskij" aria-label="Включить ролик «Живой ответ на How are you»"><img loading="lazy" src="img/v-anglijskij.webp" width="540" height="960" alt="Преподаватель за столом с микрофоном и фраза Couldn’t be better"><video muted playsinline loop preload="none"></video><i class="snd"></i></button>
+      <div class="delo__txt">
+        <h3>Живой ответ на How are you</h3>
+        <dl class="kak3"><div><dt>Даёшь заводу</dt><dd>Фразу, где все ошибаются</dd></div><div><dt>Получаешь</dt><dd>Ролик с твоим двойником: снял себя один раз</dd></div><div><dt>Человек идёт за</dt><dd>Пробный урок в твоём Telegram</dd></div></dl>
+        <div class="card rynok"><p class="big">443 тыс.</p><p>просмотров у чужого ролика про то, как школьная фраза звучит для носителя</p></div>
+      </div>
+    </article>
+    <article class="delo delo--svoe" role="tabpanel" id="p-svoe" aria-labelledby="d-svoe" hidden>
+      <div class="delo__txt"><h3>Завод сам найдёт, что набирает у вас</h3>
+        <p class="lead soft">Называешь своё дело. Он ищет ролики, которые уже собрали просмотры, разбирает, чем взяли, и пишет такой же под тебя.</p>
+        <a class="btn btn--ink" href="#proba">Проверить на своём деле бесплатно</a></div>
+    </article>
+    <p class="snoska">Большие числа набрали ролики других авторов. Наши примеры сделаны для этой страницы по таким же форматам.</p>
   </div>
 </section>
 
@@ -499,18 +611,10 @@ dialog::backdrop{background:rgba(13,10,9,.88)}
   </div>
 </section>
 
-<!-- 7. Другие дела -->
+<!-- 7. Другие блоги -->
 <section class="sec cream" id="dela">
-  <div class="wrap"><h2>Не блогер? Вот примеры под другие дела</h2></div>
-  <div class="rail rail--5">
-    <figure><button class="clip" data-v="psiholog" aria-label="Включить пример ролика для психолога"><img loading="lazy" src="img/v-psiholog.webp" width="540" height="960" alt="Кружка на столе и слова «ты накричала»"><video muted playsinline loop preload="none"></video><i class="snd"></i></button><figcaption><b>Психолог</b><span>Накричала из-за кружки</span></figcaption></figure>
-    <figure><button class="clip" data-v="rieltor" aria-label="Включить пример ролика для риелтора"><img loading="lazy" src="img/v-rieltor.webp" width="540" height="960" alt="Открытая дверь квартиры и слова «Пришёл смотреть квартиру?»"><video muted playsinline loop preload="none"></video><i class="snd"></i></button><figcaption><b>Риелтор</b><span>Три вопроса продавцу</span></figcaption></figure>
-    <figure><button class="clip" data-v="kosmetolog" aria-label="Включить пример ролика для косметолога"><img loading="lazy" src="img/v-kosmetolog.webp" width="540" height="960" alt="Полка с баночками и слова «не в том порядке»"><video muted playsinline loop preload="none"></video><i class="snd"></i></button><figcaption><b>Косметолог</b><span>Уход не в том порядке</span></figcaption></figure>
-    <figure><button class="clip" data-v="anglijskij" aria-label="Включить пример ролика для преподавателя английского"><img loading="lazy" src="img/v-anglijskij.webp" width="540" height="960" alt="Преподаватель за столом с микрофоном и фраза Couldn’t be better"><video muted playsinline loop preload="none"></video><i class="snd"></i></button><figcaption><b>Английский</b><span>Живой ответ на How are you</span></figcaption></figure>
-    <figure><div class="tvoe"><p>Юрист</p><p>Врач</p><p>Кондитер</p><p>Бухгалтер</p><p>Мастер маникюра</p><p>Магазин</p></div><figcaption><b>Твоё дело</b><span>Завод найдёт, что набирает у вас</span></figcaption></figure>
-  </div>
   <div class="wrap drugie">
-    <h3>Набирает не только блог про нейросети</h3>
+    <h2>Набирает не только блог про нейросети</h2>
     <div class="drugie__grid">
       <article class="card">
         <div class="drugie__txt"><h4>Блог о здоровье</h4><p class="big">428 649</p><p><b>просмотров</b></p><p class="soft">Живого человека в кадре нет: лицо, голос и ролики делает такая же система.</p></div>
@@ -577,8 +681,8 @@ dialog::backdrop{background:rgba(13,10,9,.88)}
       <button role="tab" aria-selected="true" data-t="0">Юрист</button><button role="tab" aria-selected="false" data-t="1">Психолог</button><button role="tab" aria-selected="false" data-t="2">Риелтор</button><button role="tab" aria-selected="false" data-t="3">Мастер</button>
     </div>
     <div class="card primer" aria-live="polite">
-      <div><span class="soft">Ролик</span><b id="t-rolik">Что проверить в договоре до подписи</b></div>
-      <div><span class="soft">Полезная вещь за подписку</span><b id="t-vesh">7 строк договора до подписи</b></div>
+      <div><span class="soft">Ролик</span><b id="t-rolik">Найди в договоре слово «износ»</b></div>
+      <div><span class="soft">Полезная вещь за подписку</span><b id="t-vesh">7 строк договора аренды</b></div>
       <div><span class="soft">Дальше</span><b>Читает твой канал и пишет, когда нужен именно ты</b></div>
     </div>
     <p class="lead soft">Что отдавать под твоё дело, придумаем на встрече.</p>
@@ -739,7 +843,7 @@ dialog::backdrop{background:rgba(13,10,9,.88)}
     pleer.showModal();
     pv.play().catch(() => {});
   }));
-  pleer.addEventListener('close', () => { pv.pause(); pv.removeAttribute('src'); pv.load(); vidno.forEach(start); });
+  pleer.addEventListener('close', () => { if (pleer.open) return; pv.pause(); pv.removeAttribute('src'); pv.load(); vidno.forEach(start); });
   $('.pleer__x').addEventListener('click', () => pleer.close());
   pleer.addEventListener('click', (e) => { if (e.target === pleer) pleer.close(); });
 
@@ -764,9 +868,23 @@ dialog::backdrop{background:rgba(13,10,9,.88)}
   };
   if (!tiho) setInterval(smena, 7000);
 
+  // Выбери своё дело: одна вкладка на экране, остальные ролики не грузятся
+  const chipy = $$('.chipy button');
+  chipy.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      chipy.forEach((x) => { const da = x === b; x.setAttribute('aria-selected', String(da)); x.tabIndex = da ? 0 : -1; $('#p-' + x.dataset.d).hidden = !da; });
+      const r = b.parentElement; if (r.scrollWidth > r.clientWidth) r.scrollTo({ left: b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: tiho ? 'auto' : 'smooth' });
+    });
+    b.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      const x = chipy[(i + d + chipy.length) % chipy.length]; x.click(); x.focus();
+    });
+    b.tabIndex = i ? -1 : 0;
+  });
+
   // Примеры под дело
   const dela = [
-    ['Что проверить в договоре до подписи', '7 строк договора до подписи'],
+    ['Найди в договоре слово «износ»', '7 строк договора аренды'],
     ['Почему срываешься из-за мелочи', '10 вопросов себе на вечер'],
     ['Три вопроса продавцу квартиры', 'Что спросить у продавца'],
     ['Как выбрать мастера и не жалеть', 'Свободные окошки и запись'],
